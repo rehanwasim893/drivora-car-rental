@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — DRIVORA™</title>
+<meta name="description" content="Get in touch with the DRIVORA™ concierge team for bookings, partnerships and support.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚗</text></svg>">
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/responsive.css">
+<style>
+  .contact-grid { display:grid; grid-template-columns: 0.9fr 1.1fr; gap: 50px; align-items:flex-start; }
+  .contact-info-card {
+    background: var(--primary); color:#fff; border-radius: var(--radius-lg);
+    padding: 44px; display:flex; flex-direction:column; gap: 28px;
+  }
+  .contact-info-card h3 { color:#fff; font-size:24px; }
+  .contact-info-row { display:flex; gap:16px; align-items:flex-start; }
+  .contact-info-row .ci-icon {
+    width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.1);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-info-row .ci-icon i { width:19px; height:19px; color:var(--accent); }
+  .contact-info-row strong { display:block; margin-bottom:3px; font-size:15px; }
+  .contact-info-row span { font-size:13.5px; color:rgba(255,255,255,0.65); }
+  .contact-form-card { background:var(--card); border:1px solid var(--border); border-radius: var(--radius-lg); padding: 44px; }
+  .contact-form-card h3 { font-size:24px; margin-bottom:8px; }
+  .contact-form-card p.sub { color:var(--text-secondary); margin-bottom:28px; font-size:14.5px; }
+  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px; }
+  .form-group textarea {
+    padding:13px 16px; border:1px solid var(--border); border-radius: var(--radius-sm);
+    font-family:inherit; font-size:14.5px; outline:none; resize:vertical; min-height:130px; transition:border-color .3s ease;
+  }
+  .form-group textarea:focus { border-color: var(--accent); }
+  .map-embed { border-radius: var(--radius-lg); overflow:hidden; margin-top:60px; aspect-ratio: 21/7; border:1px solid var(--border); }
+  .map-embed iframe { width:100%; height:100%; border:0; filter: grayscale(0.3); }
+  @media (max-width: 992px){ .contact-grid{grid-template-columns:1fr;} }
+  @media (max-width: 600px){ .form-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div class="page-loader">
+  <div class="loader-logo">DRIVORA<span>™</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo">DRIVORA<span>™</span></a>
+    <div class="nav-overlay"></div>
+    <nav class="nav-links">
+      <a href="../index.html" data-nav="index.html">Home</a>
+      <a href="cars.html" data-nav="cars.html">Our Fleet</a>
+      <a href="about.html" data-nav="about.html">About</a>
+      <a href="contact.html" data-nav="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Wishlist" onclick="window.location.href='cars.html'">
+        <i data-lucide="heart"></i>
+        <span class="wishlist-count">0</span>
+      </button>
+      <a href="cars.html" class="btn btn-accent btn-sm">Book Now</a>
+      <button class="menu-toggle" aria-label="Menu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="../index.html">Home</a><i data-lucide="chevron-right"></i><span>Contact</span></div>
+    <h1>Let's plan your next drive</h1>
+    <p>Our concierge team is available around the clock to help with bookings, fleet questions or partnership inquiries.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info-card reveal-up">
+        <h3>Get in touch</h3>
+        <div class="contact-info-row">
+          <div class="ci-icon"><i data-lucide="map-pin"></i></div>
+          <div><strong>Headquarters</strong><span>401 Wilshire Blvd, Los Angeles, CA 90401</span></div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ci-icon"><i data-lucide="phone"></i></div>
+          <div><strong>Phone</strong><span>+1 (310) 555-0198</span></div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ci-icon"><i data-lucide="mail"></i></div>
+          <div><strong>Email</strong><span>concierge@drivora.com</span></div>
+        </div>
+        <div class="contact-info-row">
+          <div class="ci-icon"><i data-lucide="clock"></i></div>
+          <div><strong>Concierge Hours</strong><span>Available 24/7, every day of the year</span></div>
+        </div>
+        <div class="footer-social" style="margin-top:6px;">
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          <a href="#" aria-label="Youtube"><i data-lucide="youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal-up">
+        <h3>Send us a message</h3>
+        <p class="sub">Fill out the form below and a member of our concierge team will respond within one business hour.</p>
+        <form id="contactForm">
+          <div class="form-grid">
+            <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe" required></div>
+            <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@email.com" required></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+1 (___) ___-____"></div>
+            <div class="form-group">
+              <label>Subject</label>
+              <select required>
+                <option value="">Select a topic</option>
+                <option>New Reservation</option>
+                <option>Existing Booking</option>
+                <option>Partnership Inquiry</option>
+                <option>General Question</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:22px;">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your ideal driving experience..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent btn-block">Send Message <i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="map-embed">
+      <iframe src="https://maps.google.com/maps?q=Los%20Angeles%2C%20CA&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" title="DRIVORA HQ Map"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" style="margin-top:100px;">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">DRIVORA<span>™</span></a>
+        <p>A premium car rental experience built for those who see driving as an art form, not just a means of transport.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+          <a href="#" aria-label="Youtube"><i data-lucide="youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="cars.html">Our Fleet</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Help Center</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Insurance Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li class="contact-line"><i data-lucide="map-pin"></i> 401 Wilshire Blvd, Los Angeles, CA</li>
+          <li class="contact-line"><i data-lucide="phone"></i> +1 (310) 555-0198</li>
+          <li class="contact-line"><i data-lucide="mail"></i> concierge@drivora.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 DRIVORA™. All rights reserved.</span>
+      <div><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Sitemap</a></div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+
+<script src="../js/cars.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/animations.js"></script>
+<script>
+  document.querySelector("#contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    showToast("Message sent! Our concierge team will reply shortly.");
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

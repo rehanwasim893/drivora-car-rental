@@ -1,0 +1,81 @@
+/* =========================================================
+   DRIVORA™ — responsive.css
+   Breakpoints: 1200 (laptop), 992 (tablet-l), 768 (tablet), 480 (mobile)
+   ========================================================= */
+
+/* ---------------- Laptop / small desktop ---------------- */
+@media (max-width: 1200px) {
+  .container { padding: 0 24px; }
+  .car-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-search { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1.4fr 1fr 1fr; }
+  .footer-top .footer-col:last-child { grid-column: span 3; margin-top: 10px; }
+}
+
+/* ---------------------- Tablet landscape ------------------- */
+@media (max-width: 992px) {
+  section { padding: 80px 0; }
+  .nav-links { position: fixed; top: 0; right: -100%; width: 78%; max-width: 340px; height: 100vh;
+    background: #0c0c0c; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 30px; padding: 40px; transition: right .5s var(--ease); z-index: 950; }
+  .nav-links.open { right: 0; }
+  .nav-links a { color: #fff; font-size: 18px; }
+  .menu-toggle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border-radius: 50%; border: 1px solid var(--border); z-index: 960; }
+  .menu-toggle i { width: 20px; height: 20px; }
+  .site-header.on-dark .menu-toggle { border-color: rgba(255,255,255,0.3); color: #fff; }
+  .nav-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 940; opacity: 0; visibility: hidden; transition: all .4s ease; }
+  .nav-overlay.open { opacity: 1; visibility: visible; }
+
+  .car-grid { grid-template-columns: repeat(2, 1fr); }
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-search { grid-template-columns: 1fr 1fr; }
+  .newsletter { flex-direction: column; align-items: flex-start; padding: 50px 36px; }
+  .newsletter-form { width: 100%; }
+  .newsletter-form input { min-width: 0; flex: 1; }
+  .qv-grid { grid-template-columns: 1fr; }
+  .qv-media img { min-height: 260px; }
+  .cars-layout { grid-template-columns: 1fr !important; }
+  .filters-sidebar { position: static !important; width: 100% !important; }
+}
+
+/* --------------------------- Tablet portrait ------------------------- */
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .hero { min-height: 92vh; }
+  .hero-inner { padding-top: 110px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-stats { gap: 30px; }
+  .hero-search { grid-template-columns: 1fr; margin-top: -40px; padding: 18px; }
+  .section-top { flex-direction: column; align-items: flex-start; }
+  .car-grid { grid-template-columns: repeat(1, 1fr); }
+  .features-grid { grid-template-columns: 1fr; }
+  .collection-content { padding: 36px 26px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .footer-top .footer-col:last-child { grid-column: span 2; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-bottom a { margin: 0 8px; }
+  .booking-form .form-row { grid-template-columns: 1fr; }
+  .page-hero { padding: 150px 0 70px; }
+  .car-details-grid { grid-template-columns: 1fr !important; }
+  .details-gallery-thumbs { justify-content: center; }
+}
+
+/* --------------------------------- Mobile ------------------------------ */
+@media (max-width: 480px) {
+  section { padding: 60px 0; }
+  .btn { padding: 14px 22px; font-size: 13.5px; }
+  .hero h1 { font-size: 38px; }
+  .hero p { font-size: 15.5px; }
+  .logo { font-size: 20px; }
+  .header-actions { gap: 8px; }
+  .footer-top { grid-template-columns: 1fr; }
+  .footer-top .footer-col:last-child { grid-column: span 1; }
+  .modal-box.modal-quickview, .modal-box.modal-booking { max-width: 100%; }
+  .qv-content, .booking-form { padding: 26px 20px; }
+  .newsletter { padding: 40px 22px; }
+  .collection-banner { min-height: 380px; }
+  .car-specs { gap: 10px; }
+  .sort-bar { flex-direction: column; align-items: flex-start !important; gap: 14px; }
+}
